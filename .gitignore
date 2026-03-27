@@ -1,0 +1,11 @@
+# Compiled Java class files
+out/
+bin/
+
+# Temporary directories
+temp/
+
+# IDE files
+.vscode/
+.idea/
+*.iml

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LogicMint Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ffffff',
+                        'on-primary': '#000000',
+                        'primary-container': '#27272a',
+                        'on-primary-container': '#ffffff',
+                        
+                        secondary: '#a1a1aa',
+                        'on-secondary': '#000000',
+                        'secondary-container': '#27272a',
+                        'on-secondary-container': '#ffffff',
+
+                        tertiary: '#d4d4d8',
+                        'on-tertiary': '#000000',
+                        'tertiary-container': '#27272a',
+                        'on-tertiary-container': '#ffffff',
+
+                        error: '#ef4444',
+                        'on-error': '#000000',
+                        'error-container': '#7f1d1d',
+                        'on-error-container': '#fca5a5',
+
+                        background: '#000000',
+                        'on-background': '#fafafa',
+
+                        surface: '#000000',
+                        'on-surface': '#fafafa',
+                        'surface-variant': '#18181b',
+                        'on-surface-variant': '#a1a1aa',
+
+                        outline: '#3f3f46',
+                        'outline-variant': '#27272a',
+
+                        'surface-container-lowest': '#000000',
+                        'surface-container-low': '#09090b',
+                        'surface-container': '#18181b',
+                        'surface-container-high': '#27272a',
+                        'surface-container-highest': '#3f3f46',
+                        
+                        'surface-dim': '#000000',
+                        'surface-bright': '#18181b',
+                        
+                        'inverse-surface': '#fafafa',
+                        'inverse-on-surface': '#000000',
+                        'inverse-primary': '#a1a1aa'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        headline: ['Inter'],
+                        body: ['Inter'],
+                        label: ['Space Grotesk']
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { background-color: #0b1326; color: #dae2fd; font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .code-editor { font-family: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace; }
+    </style>
+</head>
+<body class="bg-black text-on-surface h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar Implementation -->
+<nav class="bg-black dark:bg-black text-white font-sans docked full-width top-0 z-50 border-b border-zinc-800/15 shadow-[0_40px_40px_-10px_rgba(218,226,253,0.05)] flex justify-between items-center w-full px-6 h-16 max-w-none">
+<div class="flex items-center gap-8">
+<a href="index.html" class="text-xl font-bold tracking-tighter text-white">LogicMint</a>
+<div class="hidden md:flex gap-6 items-center h-full">
+<a class="text-zinc-200/60 font-medium hover:text-zinc-200 transition-colors" href="index.html">Dashboard</a>
+<a class="text-white border-b-2 border-white pb-1 font-semibold" href="problems.html">Problems</a>
+<a class="text-zinc-200/60 font-medium hover:text-zinc-200 transition-colors" href="algorithms.html">Algorithms</a>
+<a class="text-zinc-200/60 font-medium hover:text-zinc-200 transition-colors" href="progress.html">Progress</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-zinc-200/60 hover:bg-zinc-900/40 rounded-lg transition-all"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-zinc-200/60 hover:bg-zinc-900/40 rounded-lg transition-all"><span class="material-symbols-outlined">settings</span></button>
+<span id="nav-user-name" class="text-sm font-medium text-zinc-200/70">User</span>
+<div id="nav-user-avatar" class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-white font-bold text-xs border border-outline-variant/20">U</div>
+<button onclick="logoutUser()" class="p-2 text-zinc-200/40 hover:text-zinc-200 hover:bg-zinc-900/40 rounded-lg transition-all" title="Log out">
+<span class="material-symbols-outlined text-sm">logout</span>
+</button>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar Implementation -->
+<aside class="bg-zinc-950 dark:bg-zinc-950 fixed left-0 top-16 bottom-0 w-20 flex flex-col py-4 z-40 tonal-shift background-shift flat no shadows">
+<div class="flex flex-col gap-6 items-center">
+<div class="flex flex-col items-center justify-center bg-[#c0c1ff]/10 text-white rounded-xl w-14 h-14 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">description</span>
+<span class="font-mono text-[10px] mt-1 uppercase tracking-tight font-label">Problem</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-200/40 w-14 h-14 hover:text-white hover:bg-zinc-900/60 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">history</span>
+<span class="font-mono text-[10px] mt-1 uppercase tracking-tight font-label">Submissions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-200/40 w-14 h-14 hover:text-white hover:bg-zinc-900/60 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-mono text-[10px] mt-1 uppercase tracking-tight font-label">Editorial</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-200/40 w-14 h-14 hover:text-white hover:bg-zinc-900/60 transition-all duration-200 ease-in-out cursor-pointer">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-mono text-[10px] mt-1 uppercase tracking-tight font-label">AI Tutor</span>
+</div>
+</div>
+<div class="mt-auto flex flex-col items-center gap-4">
+<button class="bg-primary/20 text-primary w-12 h-12 rounded-full flex items-center justify-center hover:bg-primary/30 transition-all">
+<span class="material-symbols-outlined">auto_awesome</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<main class="ml-20 flex-1 grid grid-cols-10 overflow-hidden bg-background">
+<!-- LEFT PANEL (40%) -->
+<section class="col-span-4 flex flex-col border-r border-outline-variant/15 bg-surface-container-low overflow-hidden">
+<div class="p-8 flex-1 overflow-y-auto no-scrollbar space-y-8">
+<!-- Problem Header -->
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<h1 id="problem-title" class="text-3xl font-headline font-bold text-on-surface tracking-tight">Two Sum</h1>
+<span id="problem-difficulty" class="px-3 py-1 bg-green-500/10 text-green-400 text-xs font-label rounded-md border border-green-500/20">Easy</span>
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant text-xs font-label rounded-md">CodePractice</span>
+</div>
+<div id="problem-description" class="text-on-surface/80 leading-relaxed font-body text-sm">
+                            Given an array of integers <code class="bg-surface-container-highest px-1.5 py-0.5 rounded text-primary">nums</code> and an integer <code class="bg-surface-container-highest px-1.5 py-0.5 rounded text-primary">target</code>, return indices of the two numbers such that they add up to target. You may assume that each input would have exactly one solution.
+                        </div>
+</div>
+<!-- Example Section -->
+<div id="problem-examples" class="space-y-4">
+    <!-- Dynamically populated by app.js -->
+</div>
+<!-- Constraints -->
+<div id="problem-constraints" class="space-y-4 hidden">
+    <!-- Hidden because constraints are not provided by the current backend API -->
+</div>
+</div>
+<!-- Bottom Tab Bar -->
+<div class="h-48 bg-surface-container-low border-t border-outline-variant/15 flex flex-col">
+<div class="flex border-b border-outline-variant/10 px-6">
+<button class="px-4 py-3 text-sm font-label text-primary border-b-2 border-primary">Description</button>
+<button class="px-4 py-3 text-sm font-label text-outline hover:text-on-surface">Test Cases</button>
+<button class="px-4 py-3 text-sm font-label text-outline hover:text-on-surface">Submissions</button>
+</div>
+<div id="problem-testcases" class="p-6 overflow-y-auto no-scrollbar grid grid-cols-2 gap-4">
+    <!-- Dynamically populated by app.js -->
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL (60%) -->
+<section class="col-span-6 flex flex-col bg-surface-container-lowest">
+<!-- Editor Toolbar -->
+<div class="h-14 border-b border-outline-variant/15 px-6 flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-highest px-3 py-1.5 rounded-lg border border-outline-variant/10 cursor-pointer">
+<span class="text-xs font-label text-primary uppercase">Java</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+<div class="h-6 w-px bg-outline-variant/20"></div>
+<button class="p-1.5 text-outline hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">format_size</span></button>
+<button class="p-1.5 text-outline hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">restart_alt</span></button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-label text-outline">Cloud Sync Active</span>
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+</div>
+</div>
+<!-- Code Editor Area -->
+<div class="flex-1 relative bg-black overflow-hidden flex">
+<div class="w-12 h-full bg-surface-container-lowest border-r border-outline-variant/10 flex flex-col items-center pt-4 text-[11px] font-mono text-outline-variant select-none shrink-0" id="line-numbers">
+<span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+</div>
+<textarea id="code-editor" class="flex-1 w-full bg-transparent text-on-surface font-mono text-sm p-4 focus:outline-none resize-none" spellcheck="false" placeholder="// Write your solution here..."></textarea>
+</div>
+<!-- Bottom Interaction Section -->
+<div class="p-6 bg-surface-container-low border-t border-outline-variant/15 space-y-6">
+<!-- Execution Controls -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-green-400">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span class="text-xs font-label font-bold uppercase tracking-wider">Compiled Successfully</span>
+</div>
+</div>
+<button onclick="submitCode()" class="bg-gradient-to-br from-primary to-primary-container text-on-primary-container px-8 py-3 rounded-xl font-bold font-headline shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                            Run &amp; Evaluate
+                        </button>
+</div>
+<!-- AI Insights & Progress -->
+<div id="evaluation-result">
+    <!-- Results will be injected here by submitCode() -->
+</div>
+</div>
+</section>
+</main>
+</div>
+<script src="app.js"></script></body></html>

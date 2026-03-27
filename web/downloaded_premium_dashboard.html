@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic | High Performance IDE Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#c0c1ff",
+              "on-tertiary-fixed-variant": "#703700",
+              "surface": "#0b1326",
+              "outline-variant": "#464554",
+              "surface-container": "#171f33",
+              "error-container": "#93000a",
+              "on-primary-fixed-variant": "#2f2ebe",
+              "tertiary": "#ffb783",
+              "inverse-on-surface": "#283044",
+              "on-secondary-fixed": "#13144a",
+              "surface-container-lowest": "#060e20",
+              "on-secondary-container": "#b2b3f2",
+              "tertiary-fixed": "#ffdcc5",
+              "secondary-container": "#42447b",
+              "on-error": "#690005",
+              "surface-dim": "#0b1326",
+              "secondary": "#c0c1ff",
+              "inverse-primary": "#494bd6",
+              "on-background": "#dae2fd",
+              "error": "#ffb4ab",
+              "surface-variant": "#2d3449",
+              "on-primary-container": "#0d0096",
+              "tertiary-container": "#d97721",
+              "on-tertiary-container": "#452000",
+              "primary": "#c0c1ff",
+              "inverse-surface": "#dae2fd",
+              "surface-container-highest": "#2d3449",
+              "primary-container": "#8083ff",
+              "on-tertiary-fixed": "#301400",
+              "on-surface-variant": "#c7c4d7",
+              "primary-fixed": "#e1e0ff",
+              "on-secondary-fixed-variant": "#404178",
+              "on-secondary": "#292a60",
+              "on-primary-fixed": "#07006c",
+              "tertiary-fixed-dim": "#ffb783",
+              "primary-fixed-dim": "#c0c1ff",
+              "on-tertiary": "#4f2500",
+              "on-error-container": "#ffdad6",
+              "surface-bright": "#31394d",
+              "secondary-fixed-dim": "#c0c1ff",
+              "on-surface": "#dae2fd",
+              "surface-container-low": "#131b2e",
+              "background": "#0b1326",
+              "secondary-fixed": "#e1e0ff",
+              "on-primary": "#1000a9",
+              "surface-container-high": "#222a3d",
+              "outline": "#908fa0"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-nav {
+        background: rgba(45, 52, 73, 0.6);
+        backdrop-filter: blur(24px);
+      }
+      .kinetic-gradient {
+        background: linear-gradient(135deg, #c0c1ff 0%, #8083ff 100%);
+      }
+      .ambient-glow {
+        box-shadow: 0 20px 40px -10px rgba(218, 226, 253, 0.05);
+      }
+      body {
+        background-color: #0b1326;
+        color: #dae2fd;
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex items-center justify-between px-8 h-16 glass-nav shadow-[0_20px_40px_-10px_rgba(218,226,253,0.05)]">
+<div class="flex items-center gap-8">
+<span class="font-['Space_Grotesk'] font-bold tracking-tighter text-[#c0c1ff] text-xl">KINETIC</span>
+<div class="hidden md:flex gap-6">
+<a class="font-['Inter'] font-medium tracking-wide text-[0.875rem] text-[#dae2fd]/60 hover:text-[#dae2fd] transition-colors" href="#">Problems</a>
+<a class="font-['Inter'] font-medium tracking-wide text-[0.875rem] text-[#dae2fd]/60 hover:text-[#dae2fd] transition-colors" href="#">Leaderboard</a>
+<a class="font-['Inter'] font-medium tracking-wide text-[0.875rem] text-[#dae2fd]/60 hover:text-[#dae2fd] transition-colors" href="#">Curriculum</a>
+<a class="font-['Inter'] font-medium tracking-wide text-[0.875rem] text-[#dae2fd]/60 hover:text-[#dae2fd] transition-colors" href="#">AI Tutor</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#c0c1ff] hover:bg-[#ffffff]/5 rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-[#c0c1ff] hover:bg-[#ffffff]/5 rounded-lg transition-all duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container-highest border border-outline-variant/20">
+<img alt="User profile avatar" data-alt="Close up portrait of a stylized 3D avatar with glasses and a friendly expression on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSXovxZjKQTiLdImJ-Hht4hLxMIKzPQ1IoZuTDOj1yZKqz7bChFhrVUM25FrbsgNZyVX_-JWEoRTMNQLaPkXKhsLpKmN70g4rzqg0GFyHbV6dQTiU6YQ7QWawxycNM9ZU62gyMKiMl5zmc-g7bP14koiBlBRxSEmBiTRuDzy9A1j_-y55onrNi-aL7Ahr4nTiWpxLt5PbP_8tkYsgf46RwxbRWgio753mAtd4mfVIDu8PcoUkZdPE6QO_XxgNpm96EoJJ59rlUY64"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-40 bg-[#131b2e] flex flex-col pt-20 pb-8 hidden lg:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg kinetic-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div>
+<h2 class="font-['Space_Grotesk'] font-bold text-sm text-on-surface">The Workspace</h2>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">High Performance IDE</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-[#c0c1ff] bg-[#2d3449] rounded-r-full py-3 px-6 shadow-lg shadow-[#6366f1]/10 font-['Space_Grotesk'] font-medium text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-[#dae2fd]/40 py-3 px-6 hover:text-[#dae2fd] hover:bg-[#2d3449]/40 transition-all font-['Space_Grotesk'] font-medium text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">code</span>
+                Code Editor
+            </a>
+<a class="flex items-center gap-3 text-[#dae2fd]/40 py-3 px-6 hover:text-[#dae2fd] hover:bg-[#2d3449]/40 transition-all font-['Space_Grotesk'] font-medium text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">interpreter_mode</span>
+                Mock Interviews
+            </a>
+<a class="flex items-center gap-3 text-[#dae2fd]/40 py-3 px-6 hover:text-[#dae2fd] hover:bg-[#2d3449]/40 transition-all font-['Space_Grotesk'] font-medium text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">insights</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 text-[#dae2fd]/40 py-3 px-6 hover:text-[#dae2fd] hover:bg-[#2d3449]/40 transition-all font-['Space_Grotesk'] font-medium text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+                Resources
+            </a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full kinetic-gradient text-on-primary-container font-['Space_Grotesk'] font-bold py-3 rounded-xl shadow-xl shadow-primary/10 hover:scale-[1.02] active:scale-95 transition-all">
+                Start Practice
+            </button>
+<div class="pt-4 space-y-2">
+<a class="flex items-center gap-3 text-[#dae2fd]/40 hover:text-[#dae2fd] transition-all text-[10px] uppercase tracking-widest font-bold" href="#">
+<span class="material-symbols-outlined text-sm">description</span>
+                    Documentation
+                </a>
+<a class="flex items-center gap-3 text-[#dae2fd]/40 hover:text-[#dae2fd] transition-all text-[10px] uppercase tracking-widest font-bold" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+                    Support
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:pl-64 pt-24 px-8 pb-12">
+<div class="max-w-7xl mx-auto space-y-10">
+<!-- Welcome Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-4xl font-headline font-bold text-on-surface tracking-tight mb-2">Systems Operational.</h1>
+<p class="text-on-surface-variant font-body">Welcome back, Engineer. You are currently in the top 4% of active users this week.</p>
+</div>
+<div class="flex gap-2">
+<div class="bg-surface-container-high px-4 py-2 rounded-lg flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface">AI Tuner Active</span>
+</div>
+</div>
+</header>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-low p-6 rounded-xl ambient-glow group">
+<div class="bg-surface-container-highest w-fit p-3 rounded-lg mb-4 group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary">terminal</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">Problems Solved</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-on-surface">142</h3>
+<span class="text-xs text-primary font-medium">+12 this week</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl ambient-glow group">
+<div class="bg-surface-container-highest w-fit p-3 rounded-lg mb-4 group-hover:bg-tertiary/10 transition-colors">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">Current Streak</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-on-surface">18</h3>
+<span class="text-xs text-on-surface-variant font-medium">Days</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-xl ambient-glow group">
+<div class="bg-surface-container-highest w-fit p-3 rounded-lg mb-4 group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">Accuracy</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-on-surface">94.2%</h3>
+<span class="text-xs text-on-surface-variant font-medium">Avg</span>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-surface-container-low p-6 rounded-xl ambient-glow group">
+<div class="bg-surface-container-highest w-fit p-3 rounded-lg mb-4 group-hover:bg-primary-container/10 transition-colors">
+<span class="material-symbols-outlined text-primary-container">military_tech</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant mb-1">Total Score</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-on-surface">12,450</h3>
+<span class="text-xs text-primary font-medium">Rank #402</span>
+</div>
+</div>
+</div>
+<!-- Main Dashboard Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<!-- Topic Progress Section (Large) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-headline font-bold text-on-surface">Domain Proficiency</h2>
+<button class="text-xs font-label uppercase tracking-widest text-primary hover:underline">View Roadmap</button>
+</div>
+<div class="bg-surface-container-low rounded-xl p-8 space-y-8 ambient-glow">
+<!-- Progress Item 1 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-on-surface font-headline font-semibold">Arrays &amp; Hashing</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label mt-1">Foundational Logic</p>
+</div>
+<span class="text-primary font-label text-sm">85%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full kinetic-gradient rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- Progress Item 2 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-on-surface font-headline font-semibold">Dynamic Programming</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label mt-1">Optimization Patterns</p>
+</div>
+<span class="text-primary font-label text-sm">42%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full kinetic-gradient rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<!-- Progress Item 3 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-on-surface font-headline font-semibold">Binary Search</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label mt-1">Search Algorithms</p>
+</div>
+<span class="text-primary font-label text-sm">70%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full kinetic-gradient rounded-full" style="width: 70%"></div>
+</div>
+</div>
+<!-- Progress Item 4 -->
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<div>
+<span class="text-on-surface font-headline font-semibold">Graphs &amp; Trees</span>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label mt-1">Hierarchical Structures</p>
+</div>
+<span class="text-primary font-label text-sm">28%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full kinetic-gradient rounded-full" style="width: 28%"></div>
+</div>
+</div>
+</div>
+<!-- Recommended Problem Card -->
+<div class="bg-surface-container-highest/40 backdrop-blur-md rounded-xl p-8 flex flex-col md:flex-row items-center gap-8 relative overflow-hidden group border border-outline-variant/10">
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all"></div>
+<div class="z-10 flex-1">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter">Medium</span>
+<span class="text-on-surface-variant text-[10px] font-label uppercase tracking-widest">Recommended for you</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface mb-2">3Sum Closest</h3>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed mb-6">Given an integer array nums and an integer target, find three integers in nums such that the sum is closest to target...</p>
+<button class="bg-surface-container-high hover:bg-surface-container-highest px-6 py-3 rounded-lg text-sm font-headline font-semibold transition-all flex items-center gap-2 border border-outline-variant/20">
+                                Solve Problem <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="w-full md:w-48 h-32 rounded-lg bg-surface-container-lowest flex items-center justify-center p-4 border border-outline-variant/10">
+<span class="material-symbols-outlined text-6xl text-primary/20">data_object</span>
+</div>
+</div>
+</div>
+<!-- Activity Feed (Narrow) -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-headline font-bold text-on-surface">Stream</h2>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="bg-surface-container-low rounded-xl ambient-glow overflow-hidden">
+<div class="p-6 space-y-6">
+<!-- Activity Item 1 -->
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-success-container/10 border border-green-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-500 text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-sm text-on-surface font-medium">Solved <span class="text-primary font-bold">Merge K Sorted Lists</span></p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">2 hours ago • Runtime: 12ms</p>
+</div>
+</div>
+<!-- Activity Item 2 -->
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/10 border border-tertiary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-sm text-on-surface font-medium">Earned <span class="text-tertiary font-bold">Speed Demon</span> Badge</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">5 hours ago • Algorithm Efficiency</p>
+</div>
+</div>
+<!-- Activity Item 3 -->
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-secondary-container/10 border border-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm">history</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-sm text-on-surface font-medium">Attempted <span class="text-on-surface font-bold">Rain Water Trapping</span></p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Yesterday • TLE Error</p>
+</div>
+</div>
+<!-- Activity Item 4 -->
+<div class="flex gap-4">
+<div class="mt-1">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 border border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">group</span>
+</div>
+</div>
+<div class="flex-1">
+<p class="text-sm text-on-surface font-medium">Mock Interview Scheduled</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mt-1">Aug 14, 09:00 AM • Senior Engineer Role</p>
+</div>
+</div>
+</div>
+<button class="w-full py-4 bg-surface-container-high border-t border-outline-variant/10 text-xs font-label uppercase tracking-[0.2em] text-on-surface-variant hover:text-on-surface transition-colors">
+                            Show All Activity
+                        </button>
+</div>
+<!-- Quick Stats Component -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/5">
+<h4 class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-4">Global Network Load</h4>
+<div class="flex items-center gap-4 mb-4">
+<div class="flex-1 bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<span class="text-[10px] font-mono text-primary">67%</span>
+</div>
+<div class="flex justify-between items-center text-[10px] font-label text-on-surface-variant uppercase tracking-widest">
+<span>US-EAST-1</span>
+<span class="text-green-500">Nominal</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full h-16 bg-surface-container-low/95 backdrop-blur-xl border-t border-outline-variant/10 flex items-center justify-around px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-label">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">code</span>
+<span class="text-[10px] font-label">Editor</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-label">Stats</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label">Profile</span>
+</a>
+</nav>
+</body></html>

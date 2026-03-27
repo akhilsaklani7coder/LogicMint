@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Hyper-modern Vercel/Linear Minimalist Dark Theme */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #111111;
+  
+  --text-primary: #ededed;
+  --text-secondary: #888888;
+  
+  --border-light: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.2);
+  
+  --accent: #ffffff;
+  --accent-muted: #333333;
+  
+  --success: #32d583;
+  --warning: #f7b27a;
+  --error: #f04438;
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Base Components */
+.surface-lowest { background-color: var(--bg-primary); border: 1px solid var(--border-light); }
+.surface-highest { background-color: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.glass-panel { background: var(--bg-secondary); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+
+/* Navigation */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  height: 64px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text-primary);
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  width: 100%;
+}
+
+/* Typography */
+h1 { font-size: 2.5rem; font-weight: 600; letter-spacing: -0.04em; margin-bottom: 0.5rem; }
+h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.text-muted { color: var(--text-secondary); }
+
+/* Buttons */
+.btn {
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--border-light);
+  transition: all 0.15s;
+}
+.btn:hover { background: var(--bg-tertiary); border-color: var(--border-hover); }
+
+.btn-primary {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border: 1px solid var(--text-primary);
+}
+.btn-primary:hover {
+  background: #d4d4d4;
+  border-color: #d4d4d4;
+}
+
+/* Select */
+select {
+  appearance: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  padding: 0.5rem 2rem 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+  outline: none;
+}
+select:hover { border-color: var(--border-hover); }
+
+/* Badges */
+.badge {
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--border-light);
+  background: var(--bg-tertiary);
+}
+.badge-easy { color: var(--success); border-color: rgba(50, 213, 131, 0.2); background: rgba(50, 213, 131, 0.05); }
+.badge-medium { color: var(--warning); border-color: rgba(247, 178, 122, 0.2); background: rgba(247, 178, 122, 0.05); }
+.badge-hard { color: var(--error); border-color: rgba(240, 68, 56, 0.2); background: rgba(240, 68, 56, 0.05); }
+.badge-topic { color: var(--text-secondary); }

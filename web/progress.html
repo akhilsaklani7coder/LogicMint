@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Progress & Analytics | LogicMint</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ffffff',
+                        'on-primary': '#000000',
+                        'primary-container': '#27272a',
+                        'on-primary-container': '#ffffff',
+                        
+                        secondary: '#a1a1aa',
+                        'on-secondary': '#000000',
+                        'secondary-container': '#27272a',
+                        'on-secondary-container': '#ffffff',
+
+                        tertiary: '#d4d4d8',
+                        'on-tertiary': '#000000',
+                        'tertiary-container': '#27272a',
+                        'on-tertiary-container': '#ffffff',
+
+                        error: '#ef4444',
+                        'on-error': '#000000',
+                        'error-container': '#7f1d1d',
+                        'on-error-container': '#fca5a5',
+
+                        background: '#000000',
+                        'on-background': '#fafafa',
+
+                        surface: '#000000',
+                        'on-surface': '#fafafa',
+                        'surface-variant': '#18181b',
+                        'on-surface-variant': '#a1a1aa',
+
+                        outline: '#3f3f46',
+                        'outline-variant': '#27272a',
+
+                        'surface-container-lowest': '#000000',
+                        'surface-container-low': '#09090b',
+                        'surface-container': '#18181b',
+                        'surface-container-high': '#27272a',
+                        'surface-container-highest': '#3f3f46',
+                        
+                        'surface-dim': '#000000',
+                        'surface-bright': '#18181b',
+                        
+                        'inverse-surface': '#fafafa',
+                        'inverse-on-surface': '#000000',
+                        'inverse-primary': '#a1a1aa'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        headline: ['Inter'],
+                        body: ['Inter'],
+                        label: ['Space Grotesk']
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b1326; }
+        ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #42447b; }
+    </style>
+</head>
+<body class="bg-black text-on-surface bg-background text-on-surface font-body selection:bg-primary/30 min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-black dark:bg-black shadow-none">
+<div class="flex items-center gap-12">
+<a href="index.html" class="text-xl font-black text-white tracking-tighter">LogicMint</a>
+<div class="hidden md:flex items-center gap-8 font-['Inter'] font-medium text-sm tracking-tight">
+<a class="text-slate-400 dark:text-slate-500 hover:text-slate-200 transition-colors" href="index.html">Dashboard</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-slate-200 transition-colors" href="problems.html">Problems</a>
+<a class="text-slate-400 dark:text-slate-500 hover:text-slate-200 transition-colors" href="algorithms.html">Algorithms</a>
+<a class="text-white border-b-2 border-white pb-2 font-bold" href="progress.html">Progress</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:bg-zinc-900/60 hover:backdrop-blur-xl rounded-full transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:bg-zinc-900/60 hover:backdrop-blur-xl rounded-full transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="flex items-center gap-3 pl-2 ml-2 border-l border-outline-variant/20">
+<span id="nav-user-name" class="font-label text-xs uppercase tracking-widest text-secondary">User</span>
+<div id="nav-user-avatar" class="w-8 h-8 rounded-full bg-primary/30 flex items-center justify-center text-primary font-bold text-xs">U</div>
+<button onclick="logoutUser()" class="p-2 hover:bg-zinc-900/40 rounded-full transition-all" title="Log out">
+<span class="material-symbols-outlined text-on-surface-variant">logout</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-24 pb-12 px-8 max-w-[1600px] mx-auto">
+<!-- Header Section -->
+<header class="mb-10">
+<h1 class="text-4xl font-black tracking-tight text-on-surface mb-2">Your Progress</h1>
+<p class="text-on-surface-variant font-medium opacity-80">Track your coding journey and performance with AI-driven insights.</p>
+</header>
+<!-- Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-low p-6 rounded-xl flex items-start justify-between shadow-2xl shadow-surface-container-lowest/50 group hover:translate-y-[-4px] transition-all duration-300">
+<div>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-secondary mb-2 block">Total Problems Solved</span>
+<div class="text-3xl font-bold text-on-surface">45 <span class="text-lg text-outline font-normal">/ 100</span></div>
+<div class="w-full bg-surface-variant h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">task_alt</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex items-start justify-between shadow-2xl shadow-surface-container-lowest/50 group hover:translate-y-[-4px] transition-all duration-300">
+<div>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-secondary mb-2 block">Current Streak</span>
+<div class="text-3xl font-bold text-on-surface">7 <span class="text-lg text-outline font-normal">days</span></div>
+<div class="flex gap-1 mt-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex items-start justify-between shadow-2xl shadow-surface-container-lowest/50 group hover:translate-y-[-4px] transition-all duration-300">
+<div>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-secondary mb-2 block">Average Accuracy</span>
+<div class="text-3xl font-bold text-on-surface">78<span class="text-lg text-outline font-normal">%</span></div>
+<div class="text-xs text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                        +5.2% from last week
+                    </div>
+</div>
+<span class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">analytics</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex items-start justify-between shadow-2xl shadow-surface-container-lowest/50 group hover:translate-y-[-4px] transition-all duration-300">
+<div>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-secondary mb-2 block">Total Time Practiced</span>
+<div class="text-3xl font-bold text-on-surface">32 <span class="text-lg text-outline font-normal">hours</span></div>
+<div class="text-xs text-outline mt-2 italic">Rank: Top 15% this month</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:scale-110 transition-transform">schedule</span>
+</div>
+</div>
+<!-- Main Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- LEFT COLUMN (60%) -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Performance Over Time -->
+<section class="bg-surface-container-highest rounded-xl p-8 relative overflow-hidden group">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-xl font-bold text-on-surface mb-1">Performance Over Time</h2>
+<p class="text-sm text-outline">Submission score metrics for the last 30 days</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-variant rounded-full text-[10px] font-label uppercase tracking-wider text-secondary">30D</span>
+<span class="px-3 py-1 hover:bg-surface-variant transition-colors rounded-full text-[10px] font-label uppercase tracking-wider text-outline cursor-pointer">90D</span>
+</div>
+</div>
+<!-- Area Chart Placeholder with SVG -->
+<div class="h-64 w-full relative">
+<svg class="w-full h-full drop-shadow-2xl" viewbox="0 0 1000 300">
+<defs>
+<lineargradient id="indigoGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#c0c1ff; stop-opacity:0.4"></stop>
+<stop offset="100%" style="stop-color:#c0c1ff; stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,250 L50,230 L100,240 L150,180 L200,190 L250,140 L300,160 L350,100 L400,120 L450,80 L500,95 L550,60 L600,75 L650,40 L700,55 L750,30 L800,45 L850,20 L900,35 L1000,10 L1000,300 L0,300 Z" fill="url(#indigoGradient)"></path>
+<path d="M0,250 L50,230 L100,240 L150,180 L200,190 L250,140 L300,160 L350,100 L400,120 L450,80 L500,95 L550,60 L600,75 L650,40 L700,55 L750,30 L800,45 L850,20 L900,35 L1000,10" fill="none" stroke="#c0c1ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path>
+<!-- Data Points -->
+<circle class="animate-pulse" cx="250" cy="140" fill="#c0c1ff" r="4"></circle>
+<circle class="animate-pulse" cx="550" cy="60" fill="#c0c1ff" r="4"></circle>
+<circle class="animate-pulse" cx="850" cy="20" fill="#c0c1ff" r="4"></circle>
+</svg>
+<div class="absolute bottom-0 w-full flex justify-between text-[10px] font-label text-outline pt-4 border-t border-outline-variant/10">
+<span>AUG 01</span>
+<span>AUG 08</span>
+<span>AUG 15</span>
+<span>AUG 22</span>
+<span>AUG 30</span>
+</div>
+</div>
+</section>
+<!-- Submissions History -->
+<section class="bg-surface-container-highest rounded-xl p-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-bold text-on-surface">Submissions History</h2>
+<button class="text-xs font-label text-primary hover:underline">View All Submissions</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] font-label uppercase tracking-widest text-outline border-b border-outline-variant/10">
+<th class="pb-4 font-medium">Problem</th>
+<th class="pb-4 font-medium">Status</th>
+<th class="pb-4 font-medium">Language</th>
+<th class="pb-4 font-medium text-right">Runtime</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-4 font-medium text-on-surface">Two Sum IV - Input is a BST</td>
+<td class="py-4">
+<span class="text-primary flex items-center gap-1.5 font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Accepted
+                                        </span>
+</td>
+<td class="py-4 text-outline-variant font-label text-xs uppercase">Python 3</td>
+<td class="py-4 text-right font-mono text-xs">42ms</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors border-t border-outline-variant/5">
+<td class="py-4 font-medium text-on-surface">Reverse Linked List II</td>
+<td class="py-4">
+<span class="text-primary flex items-center gap-1.5 font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Accepted
+                                        </span>
+</td>
+<td class="py-4 text-outline-variant font-label text-xs uppercase">C++</td>
+<td class="py-4 text-right font-mono text-xs">0ms</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors border-t border-outline-variant/5">
+<td class="py-4 font-medium text-on-surface">Valid Anagram</td>
+<td class="py-4">
+<span class="text-error flex items-center gap-1.5 font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">error</span>
+                                            Wrong Answer
+                                        </span>
+</td>
+<td class="py-4 text-outline-variant font-label text-xs uppercase">Java</td>
+<td class="py-4 text-right font-mono text-xs">N/A</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors border-t border-outline-variant/5">
+<td class="py-4 font-medium text-on-surface">Binary Tree Level Order</td>
+<td class="py-4">
+<span class="text-primary flex items-center gap-1.5 font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Accepted
+                                        </span>
+</td>
+<td class="py-4 text-outline-variant font-label text-xs uppercase">Python 3</td>
+<td class="py-4 text-right font-mono text-xs">38ms</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors border-t border-outline-variant/5">
+<td class="py-4 font-medium text-on-surface">Container With Most Water</td>
+<td class="py-4">
+<span class="text-primary flex items-center gap-1.5 font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                            Accepted
+                                        </span>
+</td>
+<td class="py-4 text-outline-variant font-label text-xs uppercase">JavaScript</td>
+<td class="py-4 text-right font-mono text-xs">74ms</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- RIGHT COLUMN (40%) -->
+<div class="lg:col-span-5 space-y-8">
+<!-- Topic Mastery -->
+<section class="bg-surface-container-highest rounded-xl p-8">
+<h2 class="text-xl font-bold text-on-surface mb-6">Topic Mastery</h2>
+<div class="space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label uppercase tracking-widest">
+<span class="text-on-surface">Arrays</span>
+<span class="text-primary">80%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-label uppercase tracking-widest">
+<span class="text-on-surface">Strings</span>
+<span class="text-primary">65%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-x-8 gap-y-6">
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-label uppercase tracking-widest text-outline">
+<span>Math</span>
+<span>55%</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 55%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-label uppercase tracking-widest text-outline">
+<span>Sorting</span>
+<span>45%</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-label uppercase tracking-widest text-outline">
+<span>Recursion</span>
+<span>20%</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 20%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[10px] font-label uppercase tracking-widest text-outline">
+<span>Graphs</span>
+<span>5%</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full overflow-hidden">
+<div class="bg-error-container h-full rounded-full" style="width: 5%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Company Readiness -->
+<section class="bg-surface-container-highest rounded-xl p-8 border-t-4 border-tertiary-container/30">
+<h2 class="text-xl font-bold text-on-surface mb-6">Company Readiness</h2>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-bold text-outline text-xs">G</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between text-[10px] font-label uppercase tracking-widest">
+<span>Google</span>
+<span class="text-primary font-bold">70%</span>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-primary h-full rounded-full" style="width: 70%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-bold text-outline text-xs">A</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between text-[10px] font-label uppercase tracking-widest">
+<span>Amazon</span>
+<span class="text-secondary font-bold">55%</span>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-r from-secondary-container/20 to-secondary-container h-full rounded-full" style="width: 55%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 opacity-70">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center font-bold text-outline text-xs">M</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between text-[10px] font-label uppercase tracking-widest">
+<span>Microsoft</span>
+<span class="text-outline font-bold">40%</span>
+</div>
+<div class="w-full bg-surface-container-low h-3 rounded-full overflow-hidden relative">
+<div class="absolute inset-0 bg-outline/20 h-full rounded-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-secondary-container/30 hover:bg-secondary-container/50 text-secondary text-xs font-label uppercase tracking-widest rounded-lg transition-all border border-secondary-container/20">
+                        View Detailed Breakdown
+                    </button>
+</section>
+</div>
+</div>
+<!-- Achievements Section -->
+<section class="mt-12 bg-surface-container-low rounded-2xl p-8 border border-outline-variant/10">
+<h2 class="text-xl font-bold text-on-surface mb-8">Achievements</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center gap-3 border border-primary/20 hover:border-primary/50 transition-all cursor-default">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-2 shadow-lg shadow-primary/5">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<h3 class="font-bold text-on-surface text-sm">First Solve</h3>
+<p class="text-[10px] text-outline leading-relaxed">Completed your very first coding challenge</p>
+<span class="mt-2 text-[9px] font-label text-primary uppercase tracking-tighter">UNLOCKED AUG 02</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center gap-3 border border-tertiary/20 hover:border-tertiary/50 transition-all cursor-default">
+<div class="w-14 h-14 bg-tertiary/10 rounded-full flex items-center justify-center text-tertiary mb-2 shadow-lg shadow-tertiary/5">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<h3 class="font-bold text-on-surface text-sm">7-Day Streak</h3>
+<p class="text-[10px] text-outline leading-relaxed">Practiced consistently for a full week</p>
+<span class="mt-2 text-[9px] font-label text-tertiary uppercase tracking-tighter">UNLOCKED TODAY</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center gap-3 border border-secondary/20 hover:border-secondary/50 transition-all cursor-default">
+<div class="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center text-secondary mb-2 shadow-lg shadow-secondary/5">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h3 class="font-bold text-on-surface text-sm">Speed Demon</h3>
+<p class="text-[10px] text-outline leading-relaxed">Solved a Medium problem in under 5 minutes</p>
+<span class="mt-2 text-[9px] font-label text-secondary uppercase tracking-tighter">UNLOCKED AUG 15</span>
+</div>
+<div class="glass-panel p-6 rounded-xl flex flex-col items-center text-center gap-3 border border-on-surface-variant/20 hover:border-primary/50 transition-all cursor-default opacity-60">
+<div class="w-14 h-14 bg-surface-variant rounded-full flex items-center justify-center text-outline mb-2">
+<span class="material-symbols-outlined text-3xl">ads_click</span>
+</div>
+<h3 class="font-bold text-on-surface text-sm">Perfect Score</h3>
+<p class="text-[10px] text-outline leading-relaxed">Pass all hidden test cases on first attempt</p>
+<div class="mt-2 w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Hidden on this page as per protocol but kept structure if needed for home) -->
+<!-- Suppressed: Analytics/Progress screen does not align with "Book a Walk" or primary action FAB from shared components -->
+<footer class="mt-12 py-8 px-8 border-t border-outline-variant/10 text-center">
+<p class="font-label text-[10px] uppercase tracking-widest text-outline-variant">
+            © 2024 LogicMint • Empowering Engineering Excellence
+        </p>
+</footer>
+<script src="app.js"></script></body></html>

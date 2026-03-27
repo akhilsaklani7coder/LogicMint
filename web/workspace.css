@@ -1,0 +1,75 @@
+/* Minimal Workspace */
+.workspace-container {
+  display: flex;
+  height: calc(100vh - 65px);
+  width: 100%;
+}
+
+.panel-left {
+  width: 40%;
+  background: var(--bg-primary);
+  padding: 2rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--border-light);
+}
+
+.panel-right { 
+  width: 60%; 
+  background: var(--bg-secondary); 
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+#code-editor {
+  flex-grow: 1;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  border: none;
+  padding: 1.5rem;
+  resize: none;
+  outline: none;
+  line-height: 1.6;
+}
+
+.results-panel {
+  height: 35%;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-primary);
+  padding: 1.5rem;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.test-card {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.test-card.pass { border-left: 3px solid var(--success); }
+.test-card.fail { border-left: 3px solid var(--error); }
+
+.code-snippet {
+  background: var(--bg-primary);
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LogicMint — Master Your Coding Interviews</title>
+    <meta name="description" content="Practice real-world coding questions tailored to top tech companies. Get instant AI feedback, compile code in real-time, and track your progress."/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ffffff',
+                        'brand-dark': '#d4d4d8',
+                        'brand-light': 'rgba(255, 255, 255, 0.1)',
+                        dark: '#000000',
+                        'dark-card': '#09090b',
+                        'dark-border': '#27272a',
+                        'text-primary': '#fafafa',
+                        'text-muted': '#a1a1aa'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .hero-gradient {
+            background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,255,255,0.08) 0%, transparent 70%);
+        }
+        .float-up {
+            animation: floatUp 0.8s ease-out both;
+        }
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .float-up-delay-1 { animation-delay: 0.15s; }
+        .float-up-delay-2 { animation-delay: 0.3s; }
+        .float-up-delay-3 { animation-delay: 0.45s; }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .cta-pulse {
+            box-shadow: 0 0 0 0 rgba(255,255,255,0.2);
+            animation: pulse-ring 2.5s infinite;
+            color: #000000 !important;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.2); }
+            70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+    </style>
+</head>
+<body class="bg-dark text-text-primary min-h-screen selection:bg-brand selection:text-[#13144a]">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-dark/80 backdrop-blur-xl border-b border-dark-border">
+        <div class="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
+            <a href="landing.html" class="flex items-center gap-2 text-xl font-bold tracking-tight text-text-primary">
+                <span class="text-brand">&lt;/&gt;</span> LogicMint
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-text-muted">
+                <a href="#features" class="hover:text-text-primary transition-colors">Features</a>
+                <a href="#companies" class="hover:text-text-primary transition-colors">Companies</a>
+                <a href="#testimonials" class="hover:text-text-primary transition-colors">Testimonials</a>
+            </nav>
+            <a href="auth.html" class="text-sm font-semibold text-text-primary hover:text-brand transition-colors">Log In</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient pt-32 pb-20 px-6">
+        <div class="max-w-3xl mx-auto text-center space-y-8">
+            <!-- Badge -->
+            <div class="float-up inline-flex items-center gap-2 bg-brand-light text-brand text-xs font-semibold px-4 py-1.5 rounded-full border border-brand/20">
+                <span class="w-1.5 h-1.5 bg-brand rounded-full"></span>
+                AI-Powered Interview Prep
+            </div>
+            <!-- Headline -->
+            <h1 class="float-up float-up-delay-1 text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                Master your coding<br/>
+                <span class="text-brand">interviews</span>
+            </h1>
+            <!-- Subtitle -->
+            <p class="float-up float-up-delay-2 text-lg text-text-muted max-w-xl mx-auto leading-relaxed">
+                Practice real-world coding questions tailored to top tech companies.
+                Get instant AI feedback, compile code in real-time, and track your progress.
+            </p>
+            <!-- CTA -->
+            <div class="float-up float-up-delay-3">
+                <a href="auth.html" class="cta-pulse inline-flex items-center gap-2 bg-brand hover:bg-brand-dark font-bold text-base px-8 py-4 rounded-full transition-all active:scale-95">
+                    Get Started for Free
+                    <span class="material-symbols-outlined text-lg">chevron_right</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 px-6 bg-dark-card/30">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 space-y-3">
+                <h2 class="text-3xl font-bold tracking-tight text-text-primary">Everything you need to ace the interview</h2>
+                <p class="text-text-muted max-w-lg mx-auto">Our platform combines real coding practice with intelligent feedback to accelerate your preparation.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card-hover bg-dark-card rounded-2xl p-8 border border-dark-border space-y-4">
+                    <div class="w-12 h-12 bg-brand-light rounded-xl flex items-center justify-center border border-brand/20">
+                        <span class="material-symbols-outlined text-brand text-2xl">code</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-text-primary">Practice Real Problems</h3>
+                    <p class="text-sm text-text-muted leading-relaxed">Curated coding challenges from top tech companies like Google, Amazon, Microsoft, and TCS. Write, compile, and run Java code directly in the browser.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="card-hover bg-dark-card rounded-2xl p-8 border border-dark-border space-y-4">
+                    <div class="w-12 h-12 bg-brand-light rounded-xl flex items-center justify-center border border-brand/20">
+                        <span class="material-symbols-outlined text-brand text-2xl">psychology</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-text-primary">AI-Powered Feedback</h3>
+                    <p class="text-sm text-text-muted leading-relaxed">Get instant, intelligent evaluation of your solutions. Our AI analyzes your code for correctness, efficiency, and best practices — just like a real interviewer.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="card-hover bg-dark-card rounded-2xl p-8 border border-dark-border space-y-4">
+                    <div class="w-12 h-12 bg-brand-light rounded-xl flex items-center justify-center border border-brand/20">
+                        <span class="material-symbols-outlined text-brand text-2xl">insights</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-text-primary">Track Your Progress</h3>
+                    <p class="text-sm text-text-muted leading-relaxed">Monitor your improvement over time with detailed analytics. See your strengths, identify weak areas, and stay on track with daily streaks and goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Companies Section -->
+    <section id="companies" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto text-center space-y-12">
+            <div class="space-y-3">
+                <h2 class="text-3xl font-bold tracking-tight text-text-primary">Questions from companies that matter</h2>
+                <p class="text-text-muted">Prepare for interviews at the world's top tech companies.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+                <div class="flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+                    <div class="w-16 h-16 bg-dark-card border border-dark-border rounded-2xl flex items-center justify-center text-2xl font-bold text-text-muted">G</div>
+                    <span class="text-sm text-text-muted font-medium">Google</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+                    <div class="w-16 h-16 bg-dark-card border border-dark-border rounded-2xl flex items-center justify-center text-2xl font-bold text-text-muted">A</div>
+                    <span class="text-sm text-text-muted font-medium">Amazon</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+                    <div class="w-16 h-16 bg-dark-card border border-dark-border rounded-2xl flex items-center justify-center text-2xl font-bold text-text-muted">M</div>
+                    <span class="text-sm text-text-muted font-medium">Microsoft</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity">
+                    <div class="w-16 h-16 bg-dark-card border border-dark-border rounded-2xl flex items-center justify-center text-2xl font-bold text-text-muted">T</div>
+                    <span class="text-sm text-text-muted font-medium">TCS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 px-6 bg-dark-card/30">
+        <div class="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="space-y-1">
+                <p class="text-3xl font-extrabold text-brand">10+</p>
+                <p class="text-sm text-text-muted">Coding Problems</p>
+            </div>
+            <div class="space-y-1">
+                <p class="text-3xl font-extrabold text-brand">4</p>
+                <p class="text-sm text-text-muted">Top Companies</p>
+            </div>
+            <div class="space-y-1">
+                <p class="text-3xl font-extrabold text-brand">100%</p>
+                <p class="text-sm text-text-muted">Free to Use</p>
+            </div>
+            <div class="space-y-1">
+                <p class="text-3xl font-extrabold text-brand">Real‑Time</p>
+                <p class="text-sm text-text-muted">Code Compilation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 space-y-3">
+                <h2 class="text-3xl font-bold tracking-tight text-text-primary">Loved by aspiring engineers</h2>
+                <p class="text-text-muted">See what developers say about their experience with LogicMint.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-hover bg-dark-card rounded-2xl p-8 border border-dark-border space-y-4">
+                    <div class="flex items-center gap-1 text-yellow-400 text-sm">★★★★★</div>
+                    <p class="text-sm text-text-muted leading-relaxed">"The AI feedback is incredibly helpful. It's like having a senior engineer review my code in real-time."</p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-8 h-8 bg-brand-light rounded-full flex items-center justify-center text-brand font-bold text-xs border border-brand/20">R</div>
+                        <div>
+                            <p class="text-sm font-semibold text-text-primary">Rahul S.</p>
+                            <p class="text-xs text-text-muted">SDE Intern @ Google</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover bg-dark-card rounded-2xl p-8 border border-dark-border space-y-4">
+                    <div class="flex items-center gap-1 text-yellow-400 text-sm">★★★★★</div>
+                    <p class="text-sm text-text-muted leading-relaxed">"I practiced 3 problems a day for a month and cracked my dream company interview. This platform is a game-changer."</p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-8 h-8 bg-brand-light rounded-full flex items-center justify-center text-brand font-bold text-xs border border-brand/20">P</div>
+                        <div>
+                            <p class="text-sm font-semibold text-text-primary">Priya M.</p>
+                            <p class="text-xs text-text-muted">SDE I @ Amazon</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-hover bg-dark-card rounded-2xl p-8 border border-dark-border space-y-4">
+                    <div class="flex items-center gap-1 text-yellow-400 text-sm">★★★★★</div>
+                    <p class="text-sm text-text-muted leading-relaxed">"The company-specific question sets made my prep so much more focused. Highly recommend for anyone starting out."</p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="w-8 h-8 bg-brand-light rounded-full flex items-center justify-center text-brand font-bold text-xs border border-brand/20">A</div>
+                        <div>
+                            <p class="text-sm font-semibold text-text-primary">Ankit K.</p>
+                            <p class="text-xs text-text-muted">Graduate Trainee @ TCS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-24 px-6 bg-dark-card/50 border-t border-dark-border">
+        <div class="max-w-2xl mx-auto text-center space-y-8">
+            <h2 class="text-4xl font-extrabold tracking-tight text-text-primary">Ready to start preparing?</h2>
+            <p class="text-text-muted text-lg">Join LogicMint today and take the first step towards acing your next coding interview.</p>
+            <a href="auth.html" class="cta-pulse inline-flex items-center gap-2 bg-brand hover:bg-brand-dark font-bold text-base px-8 py-4 rounded-full transition-all active:scale-95">
+                Create Free Account
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-text-muted border-t border-dark-border py-8 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-text-primary font-bold">
+                <span class="text-brand">&lt;/&gt;</span> LogicMint
+            </div>
+            <p class="text-xs">© 2026 LogicMint. Built for interview preparation.</p>
+            <div class="flex gap-6 text-xs">
+                <a href="#" class="hover:text-text-primary transition-colors">Privacy</a>
+                <a href="#" class="hover:text-text-primary transition-colors">Terms</a>
+                <a href="#" class="hover:text-text-primary transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* Minimal Algorithms & Progress Roadmap */
+.algo-hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 3rem;
+}
+
+.algo-hero p { margin-top: 0.5rem; }
+
+.roadmap-container {
+  position: relative;
+  padding-left: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.roadmap-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-light);
+}
+
+.roadmap-line-fill {
+  width: 100%;
+  background: var(--text-primary);
+}
+
+.topic-node {
+  position: relative;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+}
+
+.node-dot {
+  position: absolute;
+  left: -1.8rem;
+  top: 1.5rem;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-light);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.topic-node.completed .node-dot {
+  border-color: var(--success);
+  background: var(--success);
+}
+
+.topic-node.active .node-dot {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+}
+
+.topic-title {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.topic-desc {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.problem-card {
+  padding: 0.75rem 1rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.problem-card:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-hover);
+}
+
+.problem-card.done {
+  border-left: 2px solid var(--success);
+}

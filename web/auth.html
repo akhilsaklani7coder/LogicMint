@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LogicMint — Sign In</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ffffff',
+                        'brand-dark': '#d4d4d8',
+                        'brand-light': 'rgba(255, 255, 255, 0.1)',
+                    },
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .auth-bg {
+            background-color: #000000;
+        }
+        .card-enter {
+            animation: cardEnter 0.5s ease-out both;
+        }
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(24px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        input:focus {
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+<body class="bg-black text-[#fafafa] auth-bg min-h-screen flex flex-col selection:bg-white selection:text-black">
+
+    <!-- Minimal Nav -->
+    <header class="w-full px-6 py-5">
+        <a href="landing.html" class="flex items-center gap-2 text-xl font-bold tracking-tight text-white w-fit">
+            <span class="text-white font-mono opacity-60">&lt;/&gt;</span> LogicMint
+        </a>
+    </header>
+
+    <!-- Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-6 pb-12">
+        <div class="card-enter w-full max-w-md">
+            <div class="bg-[#09090b] rounded-2xl shadow-2xl border border-[#27272a] overflow-hidden">
+                <!-- Tab Toggle -->
+                <div class="flex border-b border-[#27272a]">
+                    <button id="tab-signin" onclick="showTab('signin')" class="flex-1 py-4 text-sm font-semibold text-white border-b-2 border-white transition-colors">
+                        Sign In
+                    </button>
+                    <button id="tab-signup" onclick="showTab('signup')" class="flex-1 py-4 text-sm font-semibold text-[#a1a1aa] border-b-2 border-transparent hover:text-white transition-colors">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Sign In Form -->
+                <form id="form-signin" class="p-8 space-y-6" onsubmit="handleSignIn(event)">
+                    <div class="text-center space-y-1">
+                        <h1 class="text-2xl font-bold tracking-tight text-white">Welcome back</h1>
+                        <p class="text-sm text-[#a1a1aa]">Sign in to continue your interview prep</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mb-1.5">Email</label>
+                            <input id="signin-email" type="email" required placeholder="you@example.com"
+                                class="w-full px-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-sm focus:outline-none focus:border-white text-white placeholder-[#52525b] transition-colors"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mb-1.5">Password</label>
+                            <input id="signin-password" type="password" required placeholder="••••••••"
+                                class="w-full px-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-sm focus:outline-none focus:border-white text-white placeholder-[#52525b] transition-colors"/>
+                        </div>
+                    </div>
+                    <div id="signin-error" class="hidden text-sm text-red-500 text-center font-medium bg-red-950/30 border border-red-900/50 rounded-lg py-2"></div>
+                    <button type="submit"
+                        class="w-full bg-white hover:bg-gray-200 text-black font-bold py-3.5 rounded-xl transition-all active:scale-[0.98] shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.25)]">
+                        Sign In
+                    </button>
+                    <p class="text-center text-xs text-[#a1a1aa]">
+                        Don't have an account? <button type="button" onclick="showTab('signup')" class="text-white font-semibold hover:underline">Sign Up</button>
+                    </p>
+                </form>
+
+                <!-- Sign Up Form -->
+                <form id="form-signup" class="p-8 space-y-6 hidden" onsubmit="handleSignUp(event)">
+                    <div class="text-center space-y-1">
+                        <h1 class="text-2xl font-bold tracking-tight text-white">Create your account</h1>
+                        <p class="text-sm text-[#a1a1aa]">Start your interview prep journey</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mb-1.5">Full Name</label>
+                            <input id="signup-name" type="text" required placeholder="Akhil Saklani"
+                                class="w-full px-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-sm focus:outline-none focus:border-white text-white placeholder-[#52525b] transition-colors"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mb-1.5">Email</label>
+                            <input id="signup-email" type="email" required placeholder="you@example.com"
+                                class="w-full px-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-sm focus:outline-none focus:border-white text-white placeholder-[#52525b] transition-colors"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mb-1.5">Password</label>
+                            <input id="signup-password" type="password" required minlength="6" placeholder="Min. 6 characters"
+                                class="w-full px-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-sm focus:outline-none focus:border-white text-white placeholder-[#52525b] transition-colors"/>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mb-1.5">Confirm Password</label>
+                            <input id="signup-confirm" type="password" required minlength="6" placeholder="••••••••"
+                                class="w-full px-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-sm focus:outline-none focus:border-white text-white placeholder-[#52525b] transition-colors"/>
+                        </div>
+                    </div>
+                    <div id="signup-error" class="hidden text-sm text-red-500 text-center font-medium bg-red-950/30 border border-red-900/50 rounded-lg py-2"></div>
+                    <button type="submit"
+                        class="w-full bg-white hover:bg-gray-200 text-black font-bold py-3.5 rounded-xl transition-all active:scale-[0.98] shadow-[0_0_20px_rgba(255,255,255,0.15)] hover:shadow-[0_0_25px_rgba(255,255,255,0.25)]">
+                        Create Account
+                    </button>
+                    <p class="text-center text-xs text-[#a1a1aa]">
+                        Already have an account? <button type="button" onclick="showTab('signin')" class="text-white font-semibold hover:underline">Sign In</button>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- Tab Toggle ---
+        function showTab(tab) {
+            const signinForm = document.getElementById('form-signin');
+            const signupForm = document.getElementById('form-signup');
+            const tabSignin = document.getElementById('tab-signin');
+            const tabSignup = document.getElementById('tab-signup');
+
+            if (tab === 'signin') {
+                signinForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabSignin.classList.add('text-white', 'border-white');
+                tabSignin.classList.remove('text-[#a1a1aa]', 'border-transparent');
+                tabSignup.classList.remove('text-white', 'border-white');
+                tabSignup.classList.add('text-[#a1a1aa]', 'border-transparent');
+            } else {
+                signupForm.classList.remove('hidden');
+                signinForm.classList.add('hidden');
+                tabSignup.classList.add('text-white', 'border-white');
+                tabSignup.classList.remove('text-[#a1a1aa]', 'border-transparent');
+                tabSignin.classList.remove('text-white', 'border-white');
+                tabSignin.classList.add('text-[#a1a1aa]', 'border-transparent');
+            }
+        }
+
+        // --- Auth Logic (localStorage) ---
+        function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            const errEl = document.getElementById('signup-error');
+
+            if (password !== confirm) {
+                errEl.textContent = 'Passwords do not match.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            // Store user in localStorage
+            const users = JSON.parse(localStorage.getItem('codeprep_users') || '[]');
+            if (users.find(u => u.email === email)) {
+                errEl.textContent = 'An account with this email already exists.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            users.push({ name, email, password });
+            localStorage.setItem('codeprep_users', JSON.stringify(users));
+            localStorage.setItem('codeprep_current_user', JSON.stringify({ name, email }));
+            window.location.href = 'index.html';
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const email = document.getElementById('signin-email').value.trim();
+            const password = document.getElementById('signin-password').value;
+            const errEl = document.getElementById('signin-error');
+
+            const users = JSON.parse(localStorage.getItem('codeprep_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                errEl.textContent = 'Invalid email or password.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            localStorage.setItem('codeprep_current_user', JSON.stringify({ name: user.name, email: user.email }));
+            window.location.href = 'index.html';
+        }
+
+        // If user is already logged in and visits auth page, redirect to dashboard
+        if (localStorage.getItem('codeprep_current_user')) {
+            window.location.href = 'index.html';
+        }
+
+        // Check if URL has ?tab=signup
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'signup') {
+            showTab('signup');
+        }
+    </script>
+</body>
+</html>
